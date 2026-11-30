@@ -66,6 +66,8 @@ use crate::rules::rule_policy::RulePolicy;
 use crate::rules::ruleset::RuleSet;
 use crate::sim::combat::{KillCallback, KillSource};
 use crate::sim::components::BuildingDown;
+use crate::sim::entity_store::EntityStore;
+use crate::sim::intern::StringInterner;
 use crate::sim::mission::{MissionId, MissionType};
 use crate::sim::world::FrameEffects;
 use crate::sim::world::{SimSoundEvent, Simulation, UninitContext};

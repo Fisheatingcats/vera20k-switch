@@ -40,9 +40,9 @@ The client uses any existing `[paths] ra2_dir` setting in `SD:/switch/vera20k/co
 
 ## Update and check the HOME menu version
 
-- **Standalone NSP.** Close the game, install the newer NSP over your existing installation, and launch it again from HOME. The in-game updater only replaces the NRO on the SD card.
+- **Standalone NSP.** Close the game, install the newer NSP over your existing installation, and launch it again from HOME. The in-game updater only replaces the NRO on the SD card; it does not update the version metadata of the installed NSP.
 - **NRO with a HOME forwarder.** Close the game and replace `SD:/switch/vera20k/vera20k-client.nro`. Keep the filename. You can also use **Check for Updates** in the VERA options to download a newer NRO, then close and reopen the game. To install a repack of the same version, replace the NRO manually or reinstall the NSP, depending on your installation method.
-- **HOME still shows an old version** such as `0.0.14`. HOME shows the installed forwarder's version, while the game shows the version of the running NRO. To update the HOME version after replacing the NRO, open the new NRO from Album and reinstall the forwarder. The installer checks the installed version and attempts to refresh what HOME displays. If it reports an error, check `SD:/switch/vera20k/client.last-error.txt`. You can also install the new standalone NSP over the existing title.
+- **HOME still shows an old version.** HOME reads the installed forwarder NSP's version; the game shows the running NRO's version. The in-game updater does not rewrite the installed NSP. To update HOME, open the updated NRO from Album and reinstall the forwarder, or install the new standalone NSP over the existing title. If the installer reports an error, check `SD:/switch/vera20k/client.last-error.txt`.
 
 Keep the `game/` folder, configuration, and user saves when updating.
 
