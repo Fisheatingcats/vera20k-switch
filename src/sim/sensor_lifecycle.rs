@@ -100,7 +100,9 @@ impl Simulation {
     }
 
     /// FootClass::RemoveSensorsAt @ 0x004DE940 reads the live type and
-    /// owner. NullCell resolves current GetCoords; PerCell supplies +55C.
+    /// owner. The null cell, `None` or (0,0) (`0x008B3D88`, compared at
+    /// `0x004DE975..0x004DE98A`), resolves current GetCoords
+    /// (`0x004DE98C..0x004DE9C5`). PerCell supplies +55C, which starts as (0,0).
     /// No deposit-presence check may suppress the native counter operation.
     fn remove_unit_sensors_at(
         &mut self,
@@ -112,7 +114,10 @@ impl Simulation {
         let Some((owner, current, radius)) = self.unit_sensor_parameters(id, rules) else {
             return;
         };
-        let center = cell.map_or(current, |(x, y)| (x as u16, y as u16));
+        let center = match cell {
+            Some((x, y)) if (x, y) != (0, 0) => (x as u16, y as u16),
+            _ => current,
+        };
         self.apply_unit_sensor_remove(owner, center, radius, rules, registry);
     }
 
@@ -618,6 +623,28 @@ mod tests {
         // FootLimbo4DB376 removes the live owner's current-coordinate circle.
         sim.techno_limbo_with_rules(second, &rules);
         assert!(!sim.fog.has_sensor_for_house(soviet, 57, 30));
+    }
+
+    /// `RemoveSensorsAt @ 0x004DE940` takes the null cell (0,0) for the
+    /// current one (`0x004DE975..0x004DE9C5`), so a PerCell(2) whose +55C
+    /// still holds the constructor's (0,0) removes around where the unit now
+    /// is, not around map cell (0,0).
+    #[test]
+    fn per_cell_from_the_null_cell_removes_at_the_current_cell() {
+        let rules = rules();
+        let mut sim = sim_with_map_authority();
+        let ship = sim
+            .spawn_object_at_height("DEST", "Americans", 20, 40, 0, 0, &rules)
+            .unwrap();
+        let entity = sim.substrate.entities.get_mut(ship).unwrap();
+        *entity.navigation.neighbor_state_mut() = Default::default();
+        entity.position.set_rx_for_test(23);
+        let owner = entity.owner();
+        sim.refresh_unit_sensor_at_per_cell(ship, &rules, None);
+        // (20,40) lies in the circles around x 20 and 23: the remove around
+        // 23 takes back the Unlimbo's add there before the PerCell add.
+        let index = 40 * usize::from(sim.fog.width()) + 20;
+        assert_eq!(sim.fog.sensors_by_house()[&owner][index], 1);
     }
 
     /// `FootClass::Unlimbo @ 0x004D7170` stamps the circle itself
