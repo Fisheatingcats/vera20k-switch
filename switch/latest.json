@@ -1,14 +1,18 @@
 {
-  "version": "0.0.22",
-  "url": "https://gitee.com/chumenzuoguai/vera20k-switch/releases/download/v0.0.22/vera20k-client.nro",
-  "sha256": "84e8cdafdfd2b7f20823ac7969e2732460a7a6449f3040a4fda44a7841a48483",
-  "size": 89985978,
+  "version": "0.0.23",
+  "url": "https://gitee.com/chumenzuoguai/vera20k-switch/releases/download/v0.0.23/vera20k-client.nro",
+  "sha256": "b087f0e0c8eb8ccf394a66edde4a877e26f92508c2f9c5f25b7d3ce14fd86ea5",
+  "size": 90059706,
   "notes": [
-    "修复存档失败（os error 5）：Switch 上没有可用的 fsync，改为靠存档提交落盘；新建存档、覆盖存档和账号文件都改了这一处。",
-    "输入框改为带原文编辑：点开软键盘会带出框里已有的内容，光标在末尾，确认后整值写回，不再是追加到后面（转换存档名、选图搜索、WOL 登录用户名）。",
-    "NRO 内置的 HOME 转发器更新为 0.0.22。",
-    "Saving no longer fails with os error 5: Horizon has no working fsync, so writes rely on the save-data commit instead (new saves, overwrites and account files).",
-    "The on-screen keyboard opens on the text a field already holds, caret at the end, and its answer replaces the value instead of being appended (save conversion names, Choose Map search, WOL login name).",
-    "The HOME forwarder embedded in the NRO is 0.0.22."
+    "修复同步或重放的出售命令可以出售不可出售建筑的问题，同时保留奴隶矿场收起。",
+    "修复特斯拉坦克电弧绘制崩溃、黑鹰迷雾水面下单和地图边缘导航问题。",
+    "修复 RA2 模式高地 Gap Generator 视野、悬停运输机阴影和战役电影列表。",
+    "修复缺少 SHP 时图片回退和动画 WebP 帧显示问题。",
+    "游戏内更新只替换 NRO。要更新 HOME 显示的版本，请从相册打开更新后的 NRO 并重新安装转发器。",
+    "Rejects synchronized or replayed SELL orders for unsellable buildings while preserving Slave Miner undeploy.",
+    "Fixes Tesla bolt rendering crashes, Black Eagle orders over shrouded water, and map-edge navigation.",
+    "Fixes raised-ground Gap Generator sight, hover transport shadows, and the RA2 campaign movie list.",
+    "Fixes picture fallback when SHP art is missing and animated WebP frame composition.",
+    "The in-game updater replaces the NRO only. To update the HOME version, open the updated NRO from Album and reinstall the forwarder."
   ]
 }
