@@ -144,6 +144,18 @@ CAPABILITIES: tuple[Capability, ...] = (
         "compilation. `tools/wasm/build.py --threads` builds the browser target.",
         test=False,
     ),
+    Capability(
+        "horizon-client",
+        ("horizon-client",),
+        "Switch client integration; device validation uses the standalone Horizon build.",
+        test=False,
+    ),
+    Capability(
+        "horizon-frame-profile",
+        ("horizon-frame-profile",),
+        "Optional Switch frame profiling; absent from the shipping client.",
+        test=False,
+    ),
 )
 
 # Capability mixes to compile together. The mixes #2797 declared paired the
