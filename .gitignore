@@ -127,3 +127,9 @@ tools/vendor-eval/
 *.xci
 *.nca
 *.kip
+
+# Local-only files; kept out of the repository.
+platform/switch/AGENTS.md
+switch/latest.json
+docs/images/switch/
+platform/switch/yuris-revenge-icon.jpg
